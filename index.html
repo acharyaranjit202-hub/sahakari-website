@@ -1,0 +1,1379 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Samriddhi Sahakari | समृद्धि सहकारी</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter & Noto Sans Devanagari -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'Noto Sans Devanagari', 'sans-serif'],
+          },
+          colors: {
+            coop: {
+              dark: '#063d34',
+              main: '#0b5d4e',
+              light: '#0f766e',
+              soft: '#e6f4f1',
+            },
+            gold: {
+              400: '#fbbf24',
+              500: '#f59e0b',
+              600: '#d97706',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body { font-family: 'Inter', 'Noto Sans Devanagari', sans-serif; }
+    .hero-bg {
+      background-color: #063d34;
+      background-image: radial-gradient(rgba(251, 191, 36, 0.14) 1px, transparent 1px),
+                        radial-gradient(rgba(15, 118, 110, 0.35) 1px, transparent 1px);
+      background-size: 28px 28px;
+      background-position: 0 0, 14px 14px;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased">
+
+  <!-- Toast Container (Replaces alert/confirm) -->
+  <div id="toast-container" class="fixed bottom-5 right-5 z-[120] flex flex-col gap-2 max-w-sm"></div>
+
+  <!-- Top Utility Bar -->
+  <div class="bg-coop-dark text-slate-100 text-xs py-2 border-b border-white/10">
+    <div class="max-w-7xl mx-auto px-4 flex flex-wrap items-center justify-between gap-2">
+      <div class="flex flex-wrap items-center gap-4">
+        <span id="top-phone">📞 +977-71-540123</span>
+        <span id="top-email" class="hidden sm:inline">✉️ info@samriddhisahakari.com.np</span>
+      </div>
+      <div class="flex items-center gap-3">
+        <span id="top-hours" class="hidden md:inline text-slate-200"></span>
+        <button id="lang-toggle" onclick="toggleLanguage()" class="px-3 py-1 rounded-full bg-white/10 hover:bg-white/20 text-gold-400 font-semibold transition flex items-center gap-1.5 border border-white/15">
+          <span>🌐</span>
+          <span id="lang-toggle-label">नेपाली</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Sticky Navigation Bar -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-slate-200 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 h-16 flex items-center justify-between gap-3">
+      <a href="#home" class="flex items-center gap-2.5 min-w-0">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-coop-dark to-coop-light text-gold-400 flex items-center justify-center font-extrabold text-xl shadow shrink-0 border border-gold-400/30">
+          स
+        </div>
+        <div class="leading-tight truncate">
+          <div id="nav-name" class="font-extrabold text-coop-dark text-sm sm:text-base truncate"></div>
+          <div id="nav-tagline" class="text-[11px] text-coop-light font-medium truncate"></div>
+        </div>
+      </a>
+
+      <!-- Desktop Links -->
+      <nav class="hidden xl:flex items-center gap-4 text-sm font-medium text-slate-700">
+        <a href="#home" class="hover:text-coop-main transition" data-i18n="nav_home">Home</a>
+        <a href="#about" class="hover:text-coop-main transition" data-i18n="nav_about">About/Board</a>
+        <a href="#schemes" class="hover:text-coop-main transition" data-i18n="nav_schemes">Schemes</a>
+        <a href="#gallery" class="hover:text-coop-main transition" data-i18n="nav_gallery">Gallery</a>
+        <a href="#reports" class="hover:text-coop-main transition" data-i18n="nav_reports">Reports</a>
+        <a href="#emi" class="hover:text-coop-main transition" data-i18n="nav_emi">EMI Calc</a>
+        <a href="#qa" class="hover:text-coop-main transition" data-i18n="nav_qa">Ask Us</a>
+        <a href="#notices" class="hover:text-coop-main transition" data-i18n="nav_notices">Notices</a>
+        <a href="#contact" class="hover:text-coop-main transition" data-i18n="nav_contact">Contact</a>
+      </nav>
+
+      <div class="flex items-center gap-2 shrink-0">
+        <button onclick="openAdminLogin()" class="px-3.5 py-2 rounded-xl bg-coop-dark hover:bg-coop-main text-white text-xs sm:text-sm font-semibold shadow-sm transition flex items-center gap-1.5">
+          <span>🔒</span>
+          <span data-i18n="btn_admin">Admin Login</span>
+        </button>
+        <button onclick="toggleMobileMenu()" class="xl:hidden p-2 rounded-xl border border-slate-200 text-slate-700 hover:bg-slate-100" aria-label="Menu">
+          ☰
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Menu -->
+    <div id="mobile-menu" class="hidden xl:hidden bg-white border-t border-slate-200 px-4 py-3 grid grid-cols-2 gap-2 text-sm font-medium">
+      <a href="#home" onclick="toggleMobileMenu()" class="py-1.5 hover:text-coop-main" data-i18n="nav_home">Home</a>
+      <a href="#about" onclick="toggleMobileMenu()" class="py-1.5 hover:text-coop-main" data-i18n="nav_about">About/Board</a>
+      <a href="#schemes" onclick="toggleMobileMenu()" class="py-1.5 hover:text-coop-main" data-i18n="nav_schemes">Schemes</a>
+      <a href="#gallery" onclick="toggleMobileMenu()" class="py-1.5 hover:text-coop-main" data-i18n="nav_gallery">Gallery</a>
+      <a href="#reports" onclick="toggleMobileMenu()" class="py-1.5 hover:text-coop-main" data-i18n="nav_reports">Reports</a>
+      <a href="#emi" onclick="toggleMobileMenu()" class="py-1.5 hover:text-coop-main" data-i18n="nav_emi">EMI Calc</a>
+      <a href="#qa" onclick="toggleMobileMenu()" class="py-1.5 hover:text-coop-main" data-i18n="nav_qa">Ask Us</a>
+      <a href="#notices" onclick="toggleMobileMenu()" class="py-1.5 hover:text-coop-main" data-i18n="nav_notices">Notices</a>
+      <a href="#contact" onclick="toggleMobileMenu()" class="py-1.5 hover:text-coop-main" data-i18n="nav_contact">Contact</a>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section id="home" class="hero-bg text-white py-16 md:py-24">
+    <div class="max-w-7xl mx-auto px-4 grid md:grid-cols-12 gap-10 items-center">
+      <div class="md:col-span-7 space-y-6">
+        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-gold-500/15 border border-gold-400/40 text-gold-400 text-xs font-semibold">
+          <span>★</span>
+          <span data-i18n="hero_badge">Registered & Trusted Community Cooperative</span>
+        </div>
+        <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold leading-tight" data-i18n="hero_title">
+          Building Financial Security for Every Member
+        </h1>
+        <p class="text-slate-200 text-base sm:text-lg max-w-2xl leading-relaxed" data-i18n="hero_subtitle">
+          Safe savings, transparent interest rates, easy loans, and accountable community governance.
+        </p>
+        <div class="flex flex-wrap gap-3 pt-2">
+          <a href="#schemes" class="px-6 py-3 rounded-xl bg-gold-500 hover:bg-gold-600 text-coop-dark font-bold shadow-lg transition" data-i18n="hero_cta_rates">
+            View Interest Rates
+          </a>
+          <a href="#reports" class="px-6 py-3 rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 text-white font-semibold transition" data-i18n="hero_cta_reports">
+            Annual & Audit Reports
+          </a>
+        </div>
+      </div>
+
+      <div class="md:col-span-5 grid grid-cols-2 gap-4">
+        <div class="bg-white/10 backdrop-blur border border-white/15 rounded-2xl p-5">
+          <div class="text-3xl font-extrabold text-gold-400" id="stat-members">0</div>
+          <div class="text-xs sm:text-sm text-slate-200 mt-1" data-i18n="stat_members">Total Members</div>
+        </div>
+        <div class="bg-white/10 backdrop-blur border border-white/15 rounded-2xl p-5">
+          <div class="text-3xl font-extrabold text-emerald-300" id="stat-years">0</div>
+          <div class="text-xs sm:text-sm text-slate-200 mt-1" data-i18n="stat_years">Years of Service</div>
+        </div>
+        <div class="bg-white/10 backdrop-blur border border-white/15 rounded-2xl p-5">
+          <div class="text-3xl font-extrabold text-white" id="stat-savings">0</div>
+          <div class="text-xs sm:text-sm text-slate-200 mt-1" data-i18n="stat_savings">Saving Schemes</div>
+        </div>
+        <div class="bg-white/10 backdrop-blur border border-white/15 rounded-2xl p-5">
+          <div class="text-3xl font-extrabold text-white" id="stat-loans">0</div>
+          <div class="text-xs sm:text-sm text-slate-200 mt-1" data-i18n="stat_loans">Loan Schemes</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- About & Board of Directors (With Photos) -->
+  <section id="about" class="py-16 bg-white">
+    <div class="max-w-7xl mx-auto px-4">
+      <div class="max-w-3xl mx-auto text-center mb-12">
+        <span class="text-coop-light font-bold text-xs uppercase tracking-wider" data-i18n="about_kicker">About Our Cooperative</span>
+        <h2 class="text-3xl font-extrabold text-coop-dark mt-2" data-i18n="about_title">Empowering Our Community Together</h2>
+        <p id="about-text" class="text-slate-600 mt-4 leading-relaxed text-base sm:text-lg"></p>
+      </div>
+
+      <div class="mt-12">
+        <h3 class="text-2xl font-bold text-coop-dark text-center mb-8" data-i18n="board_title">Board of Directors (Sanchalak Samiti)</h3>
+        <div id="board-grid" class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Saving & Loan Schemes -->
+  <section id="schemes" class="py-16 bg-slate-50 border-y border-slate-200">
+    <div class="max-w-7xl mx-auto px-4">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+        <div>
+          <span class="text-coop-light font-bold text-xs uppercase tracking-wider" data-i18n="schemes_kicker">Transparent Rates</span>
+          <h2 class="text-3xl font-extrabold text-coop-dark mt-1" data-i18n="schemes_title">Saving & Loan Schemes</h2>
+        </div>
+        <div class="inline-flex bg-white p-1 rounded-xl border border-slate-200 shadow-sm">
+          <button id="tab-saving" onclick="switchSchemeTab('saving')" class="px-5 py-2 rounded-lg text-sm font-semibold bg-coop-main text-white transition" data-i18n="tab_saving">Savings</button>
+          <button id="tab-loan" onclick="switchSchemeTab('loan')" class="px-5 py-2 rounded-lg text-sm font-semibold text-slate-600 hover:bg-slate-100 transition" data-i18n="tab_loan">Loans</button>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead class="bg-coop-dark text-white text-xs uppercase tracking-wider">
+              <tr>
+                <th class="p-4" data-i18n="th_scheme">Scheme Name</th>
+                <th class="p-4" data-i18n="th_rate">Interest Rate (p.a.)</th>
+                <th class="p-4" data-i18n="th_limit">Min Balance / Limit</th>
+                <th class="p-4" data-i18n="th_duration">Duration / Terms</th>
+              </tr>
+            </thead>
+            <tbody id="schemes-tbody" class="divide-y divide-slate-100 text-sm"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Photo Gallery (Karyakram / Events) -->
+  <section id="gallery" class="py-16 bg-white">
+    <div class="max-w-7xl mx-auto px-4">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+        <div>
+          <span class="text-coop-light font-bold text-xs uppercase tracking-wider" data-i18n="gallery_kicker">Events & Programs</span>
+          <h2 class="text-3xl font-extrabold text-coop-dark mt-1" data-i18n="gallery_title">Photo Gallery (कार्यक्रम ग्यालरी)</h2>
+        </div>
+        <select id="gallery-filter" onchange="renderGallery()" class="px-4 py-2 rounded-xl border border-slate-300 bg-white text-sm font-medium outline-none focus:ring-2 focus:ring-coop-main">
+          <option value="all" data-i18n="filter_all">All Categories</option>
+          <option value="AGM">AGM / Sadharan Sabha</option>
+          <option value="Training">Training</option>
+          <option value="Social Program">Social Program</option>
+          <option value="Meeting">Meeting</option>
+        </select>
+      </div>
+      <div id="gallery-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+    </div>
+  </section>
+
+  <!-- Audit & Annual Reports / Downloads -->
+  <section id="reports" class="py-16 bg-slate-50 border-y border-slate-200">
+    <div class="max-w-7xl mx-auto px-4">
+      <div class="mb-8">
+        <span class="text-coop-light font-bold text-xs uppercase tracking-wider" data-i18n="reports_kicker">Transparency & Compliance</span>
+        <h2 class="text-3xl font-extrabold text-coop-dark mt-1" data-i18n="reports_title">Audit & Annual Reports / Downloads</h2>
+        <p class="text-slate-600 mt-1 text-sm sm:text-base" data-i18n="reports_subtitle">Access our official annual reports, audit statements, AGM minutes, and member forms.</p>
+      </div>
+
+      <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead class="bg-coop-dark text-white text-xs uppercase tracking-wider">
+              <tr>
+                <th class="p-4" data-i18n="th_rep_title">Document Title</th>
+                <th class="p-4" data-i18n="th_rep_fy">Fiscal Year</th>
+                <th class="p-4" data-i18n="th_rep_cat">Category</th>
+                <th class="p-4 text-right" data-i18n="th_rep_action">Action</th>
+              </tr>
+            </thead>
+            <tbody id="reports-tbody" class="divide-y divide-slate-100 text-sm"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Interactive EMI Calculator -->
+  <section id="emi" class="py-16 bg-white">
+    <div class="max-w-5xl mx-auto px-4">
+      <div class="text-center mb-10">
+        <span class="text-coop-light font-bold text-xs uppercase tracking-wider" data-i18n="emi_kicker">Financial Tool</span>
+        <h2 class="text-3xl font-extrabold text-coop-dark mt-1" data-i18n="emi_title">Loan EMI Calculator</h2>
+        <p class="text-slate-600 mt-2 text-sm sm:text-base" data-i18n="emi_subtitle">Calculate your monthly loan installment instantly.</p>
+      </div>
+
+      <div class="grid md:grid-cols-12 gap-6 bg-slate-50 p-6 sm:p-8 rounded-2xl border border-slate-200 shadow-sm">
+        <div class="md:col-span-7 space-y-5">
+          <div>
+            <label class="block text-sm font-semibold text-slate-700 mb-1" data-i18n="emi_amount">Loan Amount (NPR)</label>
+            <input type="number" id="emi-amount" value="500000" min="1000" step="1000" oninput="calculateEMI()" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-coop-main outline-none bg-white font-semibold" />
+          </div>
+          <div class="grid sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-sm font-semibold text-slate-700 mb-1" data-i18n="emi_rate">Interest Rate (% per year)</label>
+              <input type="number" id="emi-rate" value="14.5" min="0.1" max="36" step="0.1" oninput="calculateEMI()" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-coop-main outline-none bg-white font-semibold" />
+            </div>
+            <div>
+              <label class="block text-sm font-semibold text-slate-700 mb-1" data-i18n="emi_tenure">Loan Tenure</label>
+              <div class="flex gap-2">
+                <input type="number" id="emi-tenure" value="24" min="1" max="360" oninput="calculateEMI()" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-coop-main outline-none bg-white font-semibold" />
+                <select id="emi-unit" onchange="calculateEMI()" class="px-3 py-2.5 rounded-xl border border-slate-300 bg-white text-sm font-medium outline-none">
+                  <option value="months" data-i18n="opt_months">Months</option>
+                  <option value="years" data-i18n="opt_years">Years</option>
+                </select>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="md:col-span-5 bg-coop-dark text-white rounded-2xl p-6 flex flex-col justify-between">
+          <div>
+            <div class="text-xs uppercase tracking-wider text-slate-300" data-i18n="emi_monthly_label">Monthly EMI</div>
+            <div id="emi-result-monthly" class="text-3xl font-extrabold text-gold-400 mt-1">NPR 0</div>
+          </div>
+          <div class="space-y-2.5 mt-6 pt-5 border-t border-white/15 text-sm">
+            <div class="flex justify-between">
+              <span class="text-slate-300" data-i18n="emi_principal_label">Principal Amount</span>
+              <span id="emi-result-principal" class="font-semibold">NPR 0</span>
+            </div>
+            <div class="flex justify-between">
+              <span class="text-slate-300" data-i18n="emi_interest_label">Total Interest</span>
+              <span id="emi-result-interest" class="font-semibold text-emerald-300">NPR 0</span>
+            </div>
+            <div class="flex justify-between pt-2 border-t border-white/15 text-base">
+              <span class="font-semibold" data-i18n="emi_total_label">Total Payment</span>
+              <span id="emi-result-total" class="font-bold">NPR 0</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Notice Board -->
+  <section id="notices" class="py-16 bg-slate-50 border-y border-slate-200">
+    <div class="max-w-7xl mx-auto px-4">
+      <div class="mb-8">
+        <span class="text-coop-light font-bold text-xs uppercase tracking-wider" data-i18n="notices_kicker">Latest Updates</span>
+        <h2 class="text-3xl font-extrabold text-coop-dark mt-1" data-i18n="notices_title">Notice Board (सूचना पाटी)</h2>
+      </div>
+      <div id="notices-grid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+    </div>
+  </section>
+
+  <!-- Member Q&A System -->
+  <section id="qa" class="py-16 bg-white">
+    <div class="max-w-7xl mx-auto px-4">
+      <div class="text-center max-w-2xl mx-auto mb-10">
+        <span class="text-coop-light font-bold text-xs uppercase tracking-wider" data-i18n="qa_kicker">Member Support</span>
+        <h2 class="text-3xl font-extrabold text-coop-dark mt-1" data-i18n="qa_title">Ask a Question & Official Replies</h2>
+        <p class="text-slate-600 mt-2 text-sm sm:text-base" data-i18n="qa_subtitle">Have a question about savings, loans, or membership? Submit it below and our team will reply publicly.</p>
+      </div>
+
+      <div class="grid lg:grid-cols-12 gap-8">
+        <div class="lg:col-span-5">
+          <form onsubmit="submitMemberQuestion(event)" class="bg-slate-50 p-6 rounded-2xl border border-slate-200 shadow-sm space-y-4">
+            <h3 class="text-lg font-bold text-coop-dark" data-i18n="qa_form_title">Submit Your Question</h3>
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1" data-i18n="qa_name">Full Name *</label>
+              <input type="text" id="qa-name" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-sm outline-none focus:ring-2 focus:ring-coop-main" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1" data-i18n="qa_phone">Phone or Member ID (Optional)</label>
+              <input type="text" id="qa-phone" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-sm outline-none focus:ring-2 focus:ring-coop-main" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1" data-i18n="qa_question">Your Question *</label>
+              <textarea id="qa-question" rows="4" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-sm outline-none focus:ring-2 focus:ring-coop-main"></textarea>
+            </div>
+            <button type="submit" class="w-full py-3 rounded-xl bg-coop-main hover:bg-coop-dark text-white font-semibold shadow transition" data-i18n="qa_submit">
+              Submit Question
+            </button>
+          </form>
+        </div>
+
+        <div class="lg:col-span-7 space-y-4">
+          <h3 class="text-lg font-bold text-coop-dark" data-i18n="qa_board_title">Answered Questions (FAQ Board)</h3>
+          <div id="qa-public-list" class="space-y-4"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer / Contact -->
+  <footer id="contact" class="bg-coop-dark text-slate-200 pt-14 pb-8">
+    <div class="max-w-7xl mx-auto px-4">
+      <div class="grid md:grid-cols-3 gap-8 pb-10 border-b border-white/10">
+        <div>
+          <div id="footer-name" class="text-xl font-extrabold text-white"></div>
+          <p id="footer-tagline" class="text-sm text-gold-400 mt-1"></p>
+          <p class="text-xs text-slate-300 mt-4 leading-relaxed" data-i18n="footer_desc"></p>
+        </div>
+        <div class="space-y-2 text-sm">
+          <h4 class="font-bold text-white uppercase text-xs tracking-wider mb-3" data-i18n="footer_contact_title">Contact Details</h4>
+          <p>📍 <span id="footer-address"></span></p>
+          <p>📞 <span id="footer-phone"></span></p>
+          <p>✉️ <span id="footer-email"></span></p>
+          <p>🕒 <span id="footer-hours"></span></p>
+        </div>
+        <div class="space-y-2 text-sm">
+          <h4 class="font-bold text-white uppercase text-xs tracking-wider mb-3" data-i18n="footer_links_title">Quick Links</h4>
+          <div class="grid grid-cols-2 gap-2 text-slate-300">
+            <a href="#about" class="hover:text-gold-400" data-i18n="nav_about">About/Board</a>
+            <a href="#schemes" class="hover:text-gold-400" data-i18n="nav_schemes">Schemes</a>
+            <a href="#gallery" class="hover:text-gold-400" data-i18n="nav_gallery">Gallery</a>
+            <a href="#reports" class="hover:text-gold-400" data-i18n="nav_reports">Reports</a>
+            <a href="#emi" class="hover:text-gold-400" data-i18n="nav_emi">EMI Calc</a>
+            <button onclick="openAdminLogin()" class="text-left hover:text-gold-400" data-i18n="btn_admin">Admin Login</button>
+          </div>
+        </div>
+      </div>
+      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-300">
+        <div>© <span id="current-year"></span> <span id="footer-copy-name"></span>. <span data-i18n="footer_rights">All rights reserved.</span></div>
+        <div data-i18n="footer_offline">Runs offline via localStorage</div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ================= LIGHTBOX MODAL FOR GALLERY ================= -->
+  <div id="lightbox-modal" class="fixed inset-0 z-[100] hidden bg-black/85 backdrop-blur-sm flex items-center justify-center p-4" onclick="closeLightbox(event)">
+    <div class="relative max-w-4xl w-full bg-white rounded-2xl overflow-hidden shadow-2xl" onclick="event.stopPropagation()">
+      <button onclick="closeLightbox()" class="absolute top-3 right-3 z-10 w-9 h-9 rounded-full bg-black/60 hover:bg-black/80 text-white text-xl flex items-center justify-center">×</button>
+      <img id="lightbox-img" src="" alt="" class="w-full max-h-[70vh] object-contain bg-slate-900" />
+      <div class="p-4 flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <h4 id="lightbox-title" class="font-bold text-coop-dark text-base"></h4>
+          <p id="lightbox-meta" class="text-xs text-slate-500 mt-0.5"></p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= ADMIN LOGIN MODAL (NO PASSWORD SHOWN) ================= -->
+  <div id="admin-login-modal" class="fixed inset-0 z-50 hidden bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-sm w-full p-6 shadow-2xl border border-slate-200">
+      <div class="flex items-center justify-between mb-5">
+        <h3 class="text-lg font-extrabold text-coop-dark flex items-center gap-2">🔒 <span data-i18n="btn_admin">Admin Login</span></h3>
+        <button onclick="closeAdminLogin()" class="text-slate-400 hover:text-slate-700 text-2xl leading-none">×</button>
+      </div>
+      <form onsubmit="handleAdminLogin(event)" class="space-y-4">
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 mb-1">Username</label>
+          <input type="text" id="login-user" required autocomplete="username" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm outline-none focus:ring-2 focus:ring-coop-main" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 mb-1">Password</label>
+          <input type="password" id="login-pass" required autocomplete="current-password" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm outline-none focus:ring-2 focus:ring-coop-main" />
+        </div>
+        <button type="submit" class="w-full py-2.5 rounded-xl bg-coop-dark hover:bg-coop-main text-white font-semibold text-sm transition">
+          Sign In
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ================= FULL-SCREEN ADMIN DASHBOARD ================= -->
+  <div id="admin-panel" class="fixed inset-0 z-50 hidden bg-slate-100 flex flex-col">
+    <div class="bg-coop-dark text-white px-4 sm:px-6 py-3.5 flex items-center justify-between shadow">
+      <div class="flex items-center gap-3">
+        <span class="px-2.5 py-1 rounded-lg bg-gold-500 text-coop-dark text-xs font-extrabold">ADMIN</span>
+        <h2 class="font-bold text-sm sm:text-base">Sahakari Management Panel</h2>
+      </div>
+      <button onclick="closeAdminPanel()" class="px-3.5 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-xs sm:text-sm font-semibold transition">
+        ← Back to Website
+      </button>
+    </div>
+
+    <!-- Admin Tabs -->
+    <div class="bg-white border-b border-slate-200 px-4 sm:px-6 overflow-x-auto">
+      <div class="flex gap-1.5 py-2.5 min-w-max text-xs sm:text-sm font-semibold">
+        <button onclick="switchAdminTab('general')" id="atab-general" class="admin-tab px-3.5 py-2 rounded-lg bg-coop-dark text-white">General</button>
+        <button onclick="switchAdminTab('board')" id="atab-board" class="admin-tab px-3.5 py-2 rounded-lg text-slate-600 hover:bg-slate-100">Board Photos</button>
+        <button onclick="switchAdminTab('gallery')" id="atab-gallery" class="admin-tab px-3.5 py-2 rounded-lg text-slate-600 hover:bg-slate-100">Event Gallery</button>
+        <button onclick="switchAdminTab('reports')" id="atab-reports" class="admin-tab px-3.5 py-2 rounded-lg text-slate-600 hover:bg-slate-100">Reports & PDFs</button>
+        <button onclick="switchAdminTab('notices')" id="atab-notices" class="admin-tab px-3.5 py-2 rounded-lg text-slate-600 hover:bg-slate-100">Notices</button>
+        <button onclick="switchAdminTab('schemes')" id="atab-schemes" class="admin-tab px-3.5 py-2 rounded-lg text-slate-600 hover:bg-slate-100">Schemes & Rates</button>
+        <button onclick="switchAdminTab('qa')" id="atab-qa" class="admin-tab px-3.5 py-2 rounded-lg text-slate-600 hover:bg-slate-100">Q&A <span id="admin-unanswered-badge" class="ml-1 px-1.5 py-0.5 text-[10px] rounded-full bg-rose-600 text-white hidden">0</span></button>
+        <button onclick="switchAdminTab('security')" id="atab-security" class="admin-tab px-3.5 py-2 rounded-lg text-slate-600 hover:bg-slate-100">🔒 Security & Password</button>
+        <button onclick="switchAdminTab('backup')" id="atab-backup" class="admin-tab px-3.5 py-2 rounded-lg text-slate-600 hover:bg-slate-100">Backup</button>
+      </div>
+    </div>
+
+    <div class="flex-1 overflow-y-auto p-4 sm:p-6">
+      <div class="max-w-5xl mx-auto">
+
+        <!-- 1. General Settings -->
+        <div id="asec-general" class="admin-section bg-white p-6 rounded-2xl border border-slate-200 shadow-sm space-y-4">
+          <h3 class="text-lg font-bold text-coop-dark">General Cooperative Info (EN / नेपाली)</h3>
+          <form onsubmit="saveGeneralSettings(event)" class="grid sm:grid-cols-2 gap-4 text-sm">
+            <div><label class="block font-semibold mb-1">Cooperative Name (EN)</label><input id="set-name-en" class="w-full p-2.5 border rounded-lg"/></div>
+            <div><label class="block font-semibold mb-1">Cooperative Name (नेपाली)</label><input id="set-name-np" class="w-full p-2.5 border rounded-lg"/></div>
+            <div><label class="block font-semibold mb-1">Tagline (EN)</label><input id="set-tag-en" class="w-full p-2.5 border rounded-lg"/></div>
+            <div><label class="block font-semibold mb-1">Tagline (नेपाली)</label><input id="set-tag-np" class="w-full p-2.5 border rounded-lg"/></div>
+            <div><label class="block font-semibold mb-1">Address (EN)</label><input id="set-addr-en" class="w-full p-2.5 border rounded-lg"/></div>
+            <div><label class="block font-semibold mb-1">Address (नेपाली)</label><input id="set-addr-np" class="w-full p-2.5 border rounded-lg"/></div>
+            <div><label class="block font-semibold mb-1">Phone</label><input id="set-phone" class="w-full p-2.5 border rounded-lg"/></div>
+            <div><label class="block font-semibold mb-1">Email</label><input id="set-email" class="w-full p-2.5 border rounded-lg"/></div>
+            <div><label class="block font-semibold mb-1">Office Hours (EN)</label><input id="set-hours-en" class="w-full p-2.5 border rounded-lg"/></div>
+            <div><label class="block font-semibold mb-1">Office Hours (नेपाली)</label><input id="set-hours-np" class="w-full p-2.5 border rounded-lg"/></div>
+            <div><label class="block font-semibold mb-1">Total Members Stat</label><input id="set-members" class="w-full p-2.5 border rounded-lg"/></div>
+            <div><label class="block font-semibold mb-1">Years of Service Stat</label><input id="set-years" class="w-full p-2.5 border rounded-lg"/></div>
+            <div class="sm:col-span-2"><label class="block font-semibold mb-1">About Us (EN)</label><textarea id="set-about-en" rows="3" class="w-full p-2.5 border rounded-lg"></textarea></div>
+            <div class="sm:col-span-2"><label class="block font-semibold mb-1">About Us (नेपाली)</label><textarea id="set-about-np" rows="3" class="w-full p-2.5 border rounded-lg"></textarea></div>
+            <div class="sm:col-span-2"><button type="submit" class="px-6 py-2.5 rounded-xl bg-coop-main hover:bg-coop-dark text-white font-semibold">Save General Settings</button></div>
+          </form>
+        </div>
+
+        <!-- 2. Board of Directors (With Photo Upload) -->
+        <div id="asec-board" class="admin-section hidden space-y-6">
+          <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
+            <h3 class="text-lg font-bold text-coop-dark mb-4">Add / Edit Board Member</h3>
+            <form onsubmit="saveBoardMember(event)" class="grid sm:grid-cols-2 gap-3 text-sm">
+              <input type="hidden" id="b-edit-id" value="" />
+              <input id="b-name-en" required placeholder="Full Name (EN)" class="p-2.5 border rounded-lg"/>
+              <input id="b-name-np" required placeholder="पूरा नाम (नेपाली)" class="p-2.5 border rounded-lg"/>
+              <input id="b-role-en" required placeholder="Designation (e.g. Chairperson)" class="p-2.5 border rounded-lg"/>
+              <input id="b-role-np" required placeholder="पद (जस्तै: अध्यक्ष)" class="p-2.5 border rounded-lg"/>
+              <input id="b-phone" placeholder="Phone (optional)" class="p-2.5 border rounded-lg"/>
+              <input id="b-photo-url" placeholder="Photo URL (or upload below)" class="p-2.5 border rounded-lg"/>
+              <div class="sm:col-span-2 bg-slate-50 p-3 rounded-xl border border-dashed border-slate-300">
+                <label class="block text-xs font-semibold text-slate-700 mb-1">Upload Photo from Computer (auto-compressed for fast storage)</label>
+                <input type="file" id="b-photo-file" accept="image/*" class="text-xs" />
+              </div>
+              <div class="sm:col-span-2 flex gap-2">
+                <button type="submit" class="px-6 py-2.5 rounded-xl bg-coop-main hover:bg-coop-dark text-white font-semibold">Save Member</button>
+                <button type="button" onclick="resetBoardForm()" class="px-4 py-2.5 rounded-xl bg-slate-200 text-slate-700 font-semibold">Clear</button>
+              </div>
+            </form>
+          </div>
+          <div id="admin-board-list" class="grid sm:grid-cols-2 gap-3"></div>
+        </div>
+
+        <!-- 3. Photo Gallery Management -->
+        <div id="asec-gallery" class="admin-section hidden space-y-6">
+          <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
+            <h3 class="text-lg font-bold text-coop-dark mb-4">Add Event / Program Photo</h3>
+            <form onsubmit="addGalleryPhoto(event)" class="grid sm:grid-cols-2 gap-3 text-sm">
+              <input id="g-title-en" required placeholder="Photo Title (EN)" class="p-2.5 border rounded-lg"/>
+              <input id="g-title-np" required placeholder="शीर्षक (नेपाली)" class="p-2.5 border rounded-lg"/>
+              <select id="g-cat" class="p-2.5 border rounded-lg">
+                <option value="AGM">AGM / Sadharan Sabha</option>
+                <option value="Training">Training</option>
+                <option value="Social Program">Social Program</option>
+                <option value="Meeting">Meeting</option>
+              </select>
+              <input id="g-date" required type="date" class="p-2.5 border rounded-lg"/>
+              <input id="g-url" placeholder="Paste Image URL (or upload below)" class="p-2.5 border rounded-lg sm:col-span-2"/>
+              <div class="sm:col-span-2 bg-slate-50 p-3 rounded-xl border border-dashed border-slate-300">
+                <label class="block text-xs font-semibold text-slate-700 mb-1">Upload Photo from Computer (resized to max 600px JPEG)</label>
+                <input type="file" id="g-file" accept="image/*" class="text-xs" />
+              </div>
+              <button type="submit" class="sm:col-span-2 py-2.5 rounded-xl bg-coop-main hover:bg-coop-dark text-white font-semibold">Add Photo to Gallery</button>
+            </form>
+          </div>
+          <div id="admin-gallery-list" class="grid sm:grid-cols-3 gap-4"></div>
+        </div>
+
+        <!-- 4. Audit & Annual Reports Management -->
+        <div id="asec-reports" class="admin-section hidden space-y-6">
+          <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
+            <h3 class="text-lg font-bold text-coop-dark mb-4">Add Report / Document / Form</h3>
+            <form onsubmit="addReport(event)" class="grid sm:grid-cols-2 gap-3 text-sm">
+              <input id="r-title-en" required placeholder="Document Title (EN)" class="p-2.5 border rounded-lg"/>
+              <input id="r-title-np" required placeholder="कागजातको शीर्षक (नेपाली)" class="p-2.5 border rounded-lg"/>
+              <input id="r-fy" required placeholder="Fiscal Year (e.g. 2081/82)" class="p-2.5 border rounded-lg"/>
+              <select id="r-cat" class="p-2.5 border rounded-lg">
+                <option value="Annual Report">Annual Report</option>
+                <option value="Audit Report">Audit Report</option>
+                <option value="AGM Minutes">AGM Minutes</option>
+                <option value="Member Form">Member Form</option>
+              </select>
+              <input id="r-url" placeholder="PDF / Google Drive Link (recommended)" class="p-2.5 border rounded-lg sm:col-span-2"/>
+              <div class="sm:col-span-2 bg-amber-50 p-3 rounded-xl border border-dashed border-amber-300">
+                <label class="block text-xs font-semibold text-amber-900 mb-1">Or Upload Small PDF/Doc (max ~1.5 MB recommended due to browser localStorage limit)</label>
+                <input type="file" id="r-file" accept=".pdf,.doc,.docx,.jpg,.png" class="text-xs" />
+              </div>
+              <button type="submit" class="sm:col-span-2 py-2.5 rounded-xl bg-coop-main hover:bg-coop-dark text-white font-semibold">Publish Report</button>
+            </form>
+          </div>
+          <div id="admin-reports-list" class="space-y-3"></div>
+        </div>
+
+        <!-- 5. Notices -->
+        <div id="asec-notices" class="admin-section hidden space-y-6">
+          <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
+            <h3 class="text-lg font-bold text-coop-dark mb-4">Add New Notice</h3>
+            <form onsubmit="addNotice(event)" class="grid sm:grid-cols-2 gap-3 text-sm">
+              <input id="n-title-en" required placeholder="Title (English)" class="p-2.5 border rounded-lg"/>
+              <input id="n-title-np" required placeholder="शीर्षक (नेपाली)" class="p-2.5 border rounded-lg"/>
+              <input id="n-date" required type="date" class="p-2.5 border rounded-lg sm:col-span-2"/>
+              <textarea id="n-body-en" required rows="2" placeholder="Notice content (English)" class="p-2.5 border rounded-lg"></textarea>
+              <textarea id="n-body-np" required rows="2" placeholder="सूचना विवरण (नेपाली)" class="p-2.5 border rounded-lg"></textarea>
+              <button type="submit" class="sm:col-span-2 py-2.5 rounded-xl bg-coop-main hover:bg-coop-dark text-white font-semibold">Publish Notice</button>
+            </form>
+          </div>
+          <div id="admin-notices-list" class="space-y-3"></div>
+        </div>
+
+        <!-- 6. Schemes -->
+        <div id="asec-schemes" class="admin-section hidden space-y-6">
+          <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
+            <h3 class="text-lg font-bold text-coop-dark mb-4">Add Saving / Loan Scheme</h3>
+            <form onsubmit="addScheme(event)" class="grid sm:grid-cols-3 gap-3 text-sm">
+              <select id="s-type" class="p-2.5 border rounded-lg">
+                <option value="saving">Saving (बचत)</option>
+                <option value="loan">Loan (ऋण)</option>
+              </select>
+              <input id="s-name-en" required placeholder="Scheme Name (EN)" class="p-2.5 border rounded-lg"/>
+              <input id="s-name-np" required placeholder="योजनाको नाम (नेपाली)" class="p-2.5 border rounded-lg"/>
+              <input id="s-rate" required placeholder="Interest Rate (e.g. 9.5%)" class="p-2.5 border rounded-lg"/>
+              <input id="s-limit-en" required placeholder="Min/Limit (EN)" class="p-2.5 border rounded-lg"/>
+              <input id="s-limit-np" required placeholder="न्यूनतम/सीमा (नेपाली)" class="p-2.5 border rounded-lg"/>
+              <input id="s-dur-en" required placeholder="Duration (EN)" class="p-2.5 border rounded-lg"/>
+              <input id="s-dur-np" required placeholder="अवधि (नेपाली)" class="p-2.5 border rounded-lg"/>
+              <button type="submit" class="py-2.5 rounded-xl bg-coop-main hover:bg-coop-dark text-white font-semibold">Add Scheme</button>
+            </form>
+          </div>
+          <div id="admin-schemes-list" class="space-y-3"></div>
+        </div>
+
+        <!-- 7. Member Q&A -->
+        <div id="asec-qa" class="admin-section hidden space-y-4">
+          <h3 class="text-lg font-bold text-coop-dark">Member Questions & Official Replies</h3>
+          <div id="admin-qa-list" class="space-y-4"></div>
+        </div>
+
+        <!-- 8. Security / Password Settings -->
+        <div id="asec-security" class="admin-section hidden bg-white p-6 rounded-2xl border border-slate-200 shadow-sm max-w-lg">
+          <h3 class="text-lg font-bold text-coop-dark mb-1">Security / Password Settings</h3>
+          <p class="text-xs text-slate-600 mb-5">Update your Admin username and password. You must enter your current password to confirm changes.</p>
+          <form onsubmit="updateAdminCredentials(event)" class="space-y-4 text-sm">
+            <div>
+              <label class="block font-semibold mb-1">Current Password *</label>
+              <input type="password" id="sec-current" required class="w-full p-2.5 border rounded-lg outline-none focus:ring-2 focus:ring-coop-main"/>
+            </div>
+            <div>
+              <label class="block font-semibold mb-1">New Username *</label>
+              <input type="text" id="sec-user" required class="w-full p-2.5 border rounded-lg outline-none focus:ring-2 focus:ring-coop-main"/>
+            </div>
+            <div>
+              <label class="block font-semibold mb-1">New Password *</label>
+              <input type="password" id="sec-new" required minlength="4" class="w-full p-2.5 border rounded-lg outline-none focus:ring-2 focus:ring-coop-main"/>
+            </div>
+            <div>
+              <label class="block font-semibold mb-1">Confirm New Password *</label>
+              <input type="password" id="sec-confirm" required minlength="4" class="w-full p-2.5 border rounded-lg outline-none focus:ring-2 focus:ring-coop-main"/>
+            </div>
+            <button type="submit" class="px-6 py-2.5 rounded-xl bg-coop-dark hover:bg-coop-main text-white font-semibold">Update Credentials</button>
+          </form>
+        </div>
+
+        <!-- 9. Backup & Restore -->
+        <div id="asec-backup" class="admin-section hidden bg-white p-6 rounded-2xl border border-slate-200 shadow-sm space-y-6">
+          <div>
+            <h3 class="text-lg font-bold text-coop-dark">Export Full Backup (JSON)</h3>
+            <p class="text-sm text-slate-600 mt-1">Downloads all settings, notices, schemes, board photos, event gallery, reports, and Q&A replies.</p>
+            <button onclick="exportData()" class="mt-3 px-5 py-2.5 rounded-xl bg-coop-dark hover:bg-coop-main text-white font-semibold text-sm">⬇ Export JSON Backup</button>
+          </div>
+          <hr/>
+          <div>
+            <h3 class="text-lg font-bold text-coop-dark">Import / Restore Backup</h3>
+            <input type="file" accept=".json" onchange="importData(event)" class="mt-2 block text-sm" />
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= APPLICATION JAVASCRIPT ================= -->
+  <script>
+    const STORAGE_KEY = 'sahakari_coop_v2';
+    const AUTH_KEY = 'sahakari_auth_v2';
+    let currentLang = 'en';
+    let currentSchemeTab = 'saving';
+
+    // Default seed data (includes sample SVG/placeholder images that work offline)
+    const makeAvatar = (initials, bg = '#0b5d4e') =>
+      `data:image/svg+xml;utf8,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="240" height="240"><rect width="240" height="240" fill="${bg}"/><text x="50%" y="54%" dominant-baseline="middle" text-anchor="middle" fill="#fbbf24" font-family="Arial,sans-serif" font-size="84" font-weight="bold">${initials}</text></svg>`)}`;
+
+    const defaultData = {
+      settings: {
+        name_en: 'Samriddhi Savings & Credit Cooperative',
+        name_np: 'समृद्धि बचत तथा ऋण सहकारी संस्था लि.',
+        tagline_en: 'Together for Prosperity & Trust',
+        tagline_np: 'समृद्धि र विश्वासका लागि सँगसँगै',
+        address_en: 'Buddhabatika, Rupandehi, Lumbini Province, Nepal',
+        address_np: 'बुद्धबाटिका, रूपन्देही, लुम्बिनी प्रदेश, नेपाल',
+        phone: '+977-71-540123',
+        email: 'info@samriddhisahakari.com.np',
+        hours_en: 'Sun–Fri: 10:00 AM – 5:00 PM',
+        hours_np: 'आइत–शुक्र: बिहान १०:०० – बेलुका ५:००',
+        members: '2,450+',
+        years: '14+',
+        about_en: 'Established in 2012, Samriddhi Savings & Credit Cooperative is dedicated to uplifting the economic and social well-being of our local members through safe savings, affordable credit, and transparent democratic governance.',
+        about_np: 'वि.सं. २०६८ मा स्थापित समृद्धि बचत तथा ऋण सहकारी संस्थाले सुरक्षित बचत, सुलभ ऋण र पारदर्शी लोकतान्त्रिक सुशासनमार्फत स्थानीय सदस्यहरूको आर्थिक र सामाजिक स्तर उकास्न निरन्तर सेवा दिँदै आएको छ।'
+      },
+      board: [
+        { id: 'b1', name_en: 'Ram Prasad Sharma', name_np: 'राम प्रसाद शर्मा', role_en: 'Chairperson', role_np: 'अध्यक्ष', phone: '9857011111', photo: makeAvatar('RS', '#063d34') },
+        { id: 'b2', name_en: 'Sita Devi Thapa', name_np: 'सीता देवी थापा', role_en: 'Vice Chairperson', role_np: 'उपाध्यक्ष', phone: '9857022222', photo: makeAvatar('ST', '#0b5d4e') },
+        { id: 'b3', name_en: 'Hari Bahadur Gurung', name_np: 'हरि बहादुर गुरुङ', role_en: 'Secretary', role_np: 'सचिव', phone: '9857033333', photo: makeAvatar('HG', '#0f766e') },
+        { id: 'b4', name_en: 'Mina Kumari Poudel', name_np: 'मिना कुमारी पौडेल', role_en: 'Treasurer', role_np: 'कोषाध्यक्ष', phone: '9857044444', photo: makeAvatar('MP', '#065f46') }
+      ],
+      gallery: [
+        { id: 'g1', title_en: '14th Annual General Meeting', title_np: '१४औं वार्षिक साधारण सभा', category: 'AGM', date: '2026-01-12', image: 'https://placehold.co/600x400/063d34/fbbf24?text=AGM+Program' },
+        { id: 'g2', title_en: 'Financial Literacy Training', title_np: 'वित्तीय साक्षरता तालिम', category: 'Training', date: '2026-03-04', image: 'https://placehold.co/600x400/0b5d4e/ffffff?text=Training+Session' },
+        { id: 'g3', title_en: 'Blood Donation Camp', title_np: 'रक्तदान कार्यक्रम', category: 'Social Program', date: '2026-06-20', image: 'https://placehold.co/600x400/0f766e/fbbf24?text=Social+Program' }
+      ],
+      reports: [
+        { id: 'r1', title_en: 'Annual Report 2081/82', title_np: 'वार्षिक प्रतिवेदन २०८१/८२', fy: '2081/82', category: 'Annual Report', url: '#', fileName: '' },
+        { id: 'r2', title_en: 'External Audit Report 2081/82', title_np: 'लेखापरीक्षण प्रतिवेदन २०८१/८२', fy: '2081/82', category: 'Audit Report', url: '#', fileName: '' },
+        { id: 'r3', title_en: 'New Membership Application Form', title_np: 'नयाँ सदस्यता आवेदन फाराम', fy: '2082/83', category: 'Member Form', url: '#', fileName: '' }
+      ],
+      schemes: [
+        { id: 's1', type: 'saving', name_en: 'Regular Monthly Saving', name_np: 'नियमित मासिक बचत', rate: '8.5%', limit_en: 'Min NPR 500/month', limit_np: 'न्यूनतम रु. ५००/महिना', dur_en: 'Ongoing', dur_np: 'निरन्तर' },
+        { id: 's2', type: 'saving', name_en: 'Fixed Deposit (1 Year)', name_np: 'मुद्दती निक्षेप (१ वर्ष)', rate: '11.25%', limit_en: 'Min NPR 50,000', limit_np: 'न्यूनतम रु. ५०,०००', dur_en: '12 Months', dur_np: '१२ महिना' },
+        { id: 'l1', type: 'loan', name_en: 'Agriculture Loan', name_np: 'कृषि तथा पशुपालन ऋण', rate: '13.5%', limit_en: 'Up to NPR 10,00,000', limit_np: 'अधिकतम रु. १०,००,०००', dur_en: 'Up to 5 Years', dur_np: '५ वर्ष सम्म' },
+        { id: 'l2', type: 'loan', name_en: 'Small Business Loan', name_np: 'साना व्यवसाय ऋण', rate: '14.5%', limit_en: 'Up to NPR 15,00,000', limit_np: 'अधिकतम रु. १५,००,०००', dur_en: 'Up to 5 Years', dur_np: '५ वर्ष सम्म' }
+      ],
+      notices: [
+        { id: 'n1', date: '2026-12-10', title_en: 'Annual General Meeting Notice', title_np: 'वार्षिक साधारण सभा सम्बन्धी सूचना', body_en: 'All members are invited to our upcoming Annual General Meeting at the Cooperative Hall.', body_np: 'सम्पूर्ण सदस्यहरूलाई आगामी वार्षिक साधारण सभामा उपस्थितिका लागि अनुरोध गरिन्छ।' }
+      ],
+      qa: [
+        { id: 'q1', name: 'Bishnu Neupane', phone: 'Member #1042', question: 'What documents are needed for a new account?', reply: '2 passport photos, citizenship copy, and NPR 500 minimum deposit.', date: '2026-12-05', answered: true }
+      ]
+    };
+
+    const i18n = {
+      en: {
+        nav_home: 'Home', nav_about: 'About/Board', nav_schemes: 'Schemes', nav_gallery: 'Gallery',
+        nav_reports: 'Reports', nav_emi: 'EMI Calc', nav_qa: 'Ask Us', nav_notices: 'Notices', nav_contact: 'Contact', btn_admin: 'Admin Login',
+        hero_badge: 'Registered & Trusted Community Cooperative',
+        hero_title: 'Building Financial Security for Every Member',
+        hero_subtitle: 'Safe savings, transparent interest rates, easy loans, and accountable community governance.',
+        hero_cta_rates: 'View Interest Rates', hero_cta_reports: 'Annual & Audit Reports',
+        stat_members: 'Total Members', stat_years: 'Years of Service', stat_savings: 'Saving Schemes', stat_loans: 'Loan Schemes',
+        about_kicker: 'About Our Cooperative', about_title: 'Empowering Our Community Together', board_title: 'Board of Directors (Sanchalak Samiti)',
+        schemes_kicker: 'Transparent Rates', schemes_title: 'Saving & Loan Schemes', tab_saving: 'Savings', tab_loan: 'Loans',
+        th_scheme: 'Scheme Name', th_rate: 'Interest Rate (p.a.)', th_limit: 'Min Balance / Limit', th_duration: 'Duration / Terms',
+        gallery_kicker: 'Events & Programs', gallery_title: 'Photo Gallery', filter_all: 'All Categories',
+        reports_kicker: 'Transparency & Compliance', reports_title: 'Audit & Annual Reports / Downloads',
+        reports_subtitle: 'Access our official annual reports, audit statements, AGM minutes, and member forms.',
+        th_rep_title: 'Document Title', th_rep_fy: 'Fiscal Year', th_rep_cat: 'Category', th_rep_action: 'Action',
+        emi_kicker: 'Financial Tool', emi_title: 'Loan EMI Calculator', emi_subtitle: 'Calculate your monthly loan installment instantly.',
+        emi_amount: 'Loan Amount (NPR)', emi_rate: 'Interest Rate (% per year)', emi_tenure: 'Loan Tenure',
+        opt_months: 'Months', opt_years: 'Years', emi_monthly_label: 'Monthly EMI', emi_principal_label: 'Principal Amount', emi_interest_label: 'Total Interest', emi_total_label: 'Total Payment',
+        notices_kicker: 'Latest Updates', notices_title: 'Notice Board',
+        qa_kicker: 'Member Support', qa_title: 'Ask a Question & Official Replies',
+        qa_subtitle: 'Have a question about savings, loans, or membership? Submit it below and our team will reply publicly.',
+        qa_form_title: 'Submit Your Question', qa_name: 'Full Name *', qa_phone: 'Phone or Member ID (Optional)', qa_question: 'Your Question *', qa_submit: 'Submit Question', qa_board_title: 'Answered Questions (FAQ Board)',
+        footer_desc: 'Serving our community with transparent financial services and member-first cooperative values.',
+        footer_contact_title: 'Contact Details', footer_links_title: 'Quick Links', footer_rights: 'All rights reserved.', footer_offline: 'Runs offline via localStorage'
+      },
+      np: {
+        nav_home: 'गृहपृष्ठ', nav_about: 'हाम्रोबारे/समिति', nav_schemes: 'योजनाहरू', nav_gallery: 'ग्यालरी',
+        nav_reports: 'प्रतिवेदनहरू', nav_emi: 'EMI क्याल्कुलेटर', nav_qa: 'प्रश्नोत्तर', nav_notices: 'सूचनाहरू', nav_contact: 'सम्पर्क', btn_admin: 'एडमिन लगइन',
+        hero_badge: 'दर्ता तथा विश्वासिलो सामुदायिक सहकारी',
+        hero_title: 'प्रत्येक सदस्यको सुरक्षित वित्तीय भविष्य निर्माण',
+        hero_subtitle: 'सुरक्षित बचत, पारदर्शी ब्याजदर, सुलभ ऋण र जवाफदेही सामुदायिक सुशासन।',
+        hero_cta_rates: 'ब्याजदर हेर्नुहोस्', hero_cta_reports: 'वार्षिक र लेखापरीक्षण प्रतिवेदन',
+        stat_members: 'कुल सदस्य संख्या', stat_years: 'वर्षको सेवा', stat_savings: 'बचत योजनाहरू', stat_loans: 'ऋण योजनाहरू',
+        about_kicker: 'संस्थाको परिचय', about_title: 'समुदायको आर्थिक सशक्तिकरणमा सँगसँगै', board_title: 'सञ्चालक समिति',
+        schemes_kicker: 'पारदर्शी ब्याजदर', schemes_title: 'बचत तथा ऋण योजनाहरू', tab_saving: 'बचत योजनाहरू', tab_loan: 'ऋण योजनाहरू',
+        th_scheme: 'योजनाको नाम', th_rate: 'वार्षिक ब्याजदर', th_limit: 'न्यूनतम बचत / सीमा', th_duration: 'अवधि / शर्तहरू',
+        gallery_kicker: 'कार्यक्रम तथा गतिविधि', gallery_title: 'फोटो ग्यालरी', filter_all: 'सबै विधाहरू',
+        reports_kicker: 'पारदर्शिता र सुशासन', reports_title: 'लेखापरीक्षण तथा वार्षिक प्रतिवेदन / डाउनलोड',
+        reports_subtitle: 'आधिकारिक वार्षिक प्रतिवेदन, लेखापरीक्षण विवरण, साधारण सभा माइन्युट र फारामहरू यहाँ उपलब्ध छन्।',
+        th_rep_title: 'कागजातको शीर्षक', th_rep_fy: 'आर्थिक वर्ष', th_rep_cat: 'विधा', th_rep_action: 'डाउनलोड/हेर्नुहोस्',
+        emi_kicker: 'वित्तीय उपकरण', emi_title: 'ऋण EMI क्याल्कुलेटर', emi_subtitle: 'आफ्नो मासिक किस्ता र कुल ब्याज तुरुन्तै हिसाब गर्नुहोस्।',
+        emi_amount: 'ऋण रकम (रु.)', emi_rate: 'वार्षिक ब्याजदर (%)', emi_tenure: 'ऋण अवधि',
+        opt_months: 'महिना', opt_years: 'वर्ष', emi_monthly_label: 'मासिक किस्ता (EMI)', emi_principal_label: 'साँवा रकम', emi_interest_label: 'कुल ब्याज', emi_total_label: 'जम्मा भुक्तानी',
+        notices_kicker: 'ताजा अपडेट', notices_title: 'सूचना पाटी',
+        qa_kicker: 'सदस्य सहयोग', qa_title: 'जिज्ञासा राख्नुहोस् र आधिकारिक उत्तर',
+        qa_subtitle: 'बचत, ऋण वा सदस्यता सम्बन्धी कुनै जिज्ञासा भए तल पठाउनुहोस्। हाम्रो टिमले सार्वजनिक उत्तर दिनेछ।',
+        qa_form_title: 'आफ्नो प्रश्न पठाउनुहोस्', qa_name: 'पूरा नाम *', qa_phone: 'फोन वा सदस्य नम्बर (ऐच्छिक)', qa_question: 'तपाईंको प्रश्न *', qa_submit: 'प्रश्न पठाउनुहोस्', qa_board_title: 'उत्तर दिइएका प्रश्नहरू',
+        footer_desc: 'पारदर्शी वित्तीय सेवा र सदस्य-केन्द्रित सहकारी मूल्य मान्यताका साथ निरन्तर सेवामा।',
+        footer_contact_title: 'सम्पर्क विवरण', footer_links_title: 'महत्त्वपूर्ण लिङ्कहरू', footer_rights: 'सर्वाधिकार सुरक्षित।', footer_offline: 'localStorage मार्फत अफलाइन चल्ने'
+      }
+    };
+
+    // Auth helpers (default hidden in JS, stored in localStorage)
+    function getAuth() {
+      try {
+        const raw = localStorage.getItem(AUTH_KEY);
+        if (raw) return JSON.parse(raw);
+      } catch {}
+      const init = { username: 'admin', password: 'admin123' };
+      localStorage.setItem(AUTH_KEY, JSON.stringify(init));
+      return init;
+    }
+    function getData() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        return raw ? JSON.parse(raw) : structuredClone(defaultData);
+      } catch {
+        return structuredClone(defaultData);
+      }
+    }
+    function saveData(data) {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+        renderSite();
+      } catch (err) {
+        showToast('Storage quota exceeded! Use smaller images or external URLs.', 'error');
+      }
+    }
+
+    // Compress uploaded image via HTML5 Canvas (max width 600px, JPEG 0.7)
+    function compressImageFile(file, maxWidth = 600, quality = 0.7) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = e => {
+          const img = new Image();
+          img.onload = () => {
+            const canvas = document.createElement('canvas');
+            let { width, height } = img;
+            if (width > maxWidth) {
+              height = Math.round((height * maxWidth) / width);
+              width = maxWidth;
+            }
+            canvas.width = width;
+            canvas.height = height;
+            const ctx = canvas.getContext('2d');
+            ctx.drawImage(img, 0, 0, width, height);
+            resolve(canvas.toDataURL('image/jpeg', quality));
+          };
+          img.onerror = reject;
+          img.src = e.target.result;
+        };
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+    }
+
+    function readFileAsDataURL(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = e => resolve(e.target.result);
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+    }
+
+    function showToast(msg, type = 'success') {
+      const container = document.getElementById('toast-container');
+      const el = document.createElement('div');
+      el.className = `${type === 'error' ? 'bg-rose-600' : 'bg-coop-main'} text-white px-4 py-3 rounded-xl shadow-lg text-sm font-medium`;
+      el.textContent = msg;
+      container.appendChild(el);
+      setTimeout(() => el.remove(), 3500);
+    }
+
+    function toggleLanguage() {
+      currentLang = currentLang === 'en' ? 'np' : 'en';
+      document.getElementById('lang-toggle-label').textContent = currentLang === 'en' ? 'नेपाली' : 'English';
+      renderSite();
+    }
+    function toggleMobileMenu() { document.getElementById('mobile-menu').classList.toggle('hidden'); }
+
+    function switchSchemeTab(type) {
+      currentSchemeTab = type;
+      const bs = document.getElementById('tab-saving');
+      const bl = document.getElementById('tab-loan');
+      bs.className = type === 'saving' ? 'px-5 py-2 rounded-lg text-sm font-semibold bg-coop-main text-white transition' : 'px-5 py-2 rounded-lg text-sm font-semibold text-slate-600 hover:bg-slate-100 transition';
+      bl.className = type === 'loan' ? 'px-5 py-2 rounded-lg text-sm font-semibold bg-coop-main text-white transition' : 'px-5 py-2 rounded-lg text-sm font-semibold text-slate-600 hover:bg-slate-100 transition';
+      renderSchemes();
+    }
+
+    function renderSite() {
+      const data = getData();
+      const s = data.settings;
+      const isEn = currentLang === 'en';
+
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (i18n[currentLang][key]) el.textContent = i18n[currentLang][key];
+      });
+
+      const name = isEn ? s.name_en : s.name_np;
+      document.getElementById('nav-name').textContent = name;
+      document.getElementById('nav-tagline').textContent = isEn ? s.tagline_en : s.tagline_np;
+      document.getElementById('footer-name').textContent = name;
+      document.getElementById('footer-tagline').textContent = isEn ? s.tagline_en : s.tagline_np;
+      document.getElementById('footer-copy-name').textContent = name;
+      document.getElementById('top-phone').textContent = '📞 ' + s.phone;
+      document.getElementById('top-email').textContent = '✉️ ' + s.email;
+      document.getElementById('top-hours').textContent = isEn ? s.hours_en : s.hours_np;
+      document.getElementById('footer-address').textContent = isEn ? s.address_en : s.address_np;
+      document.getElementById('footer-phone').textContent = s.phone;
+      document.getElementById('footer-email').textContent = s.email;
+      document.getElementById('footer-hours').textContent = isEn ? s.hours_en : s.hours_np;
+      document.getElementById('about-text').textContent = isEn ? s.about_en : s.about_np;
+      document.getElementById('stat-members').textContent = s.members;
+      document.getElementById('stat-years').textContent = s.years;
+      document.getElementById('stat-savings').textContent = data.schemes.filter(x => x.type === 'saving').length;
+      document.getElementById('stat-loans').textContent = data.schemes.filter(x => x.type === 'loan').length;
+
+      // Board of Directors
+      document.getElementById('board-grid').innerHTML = data.board.length ? data.board.map(m => `
+        <div class="bg-slate-50 border border-slate-200 rounded-2xl p-6 text-center hover:shadow-md transition">
+          <img src="${m.photo || makeAvatar((isEn ? m.name_en : m.name_np).charAt(0))}" alt="${isEn ? m.name_en : m.name_np}"
+               class="w-24 h-24 mx-auto rounded-full object-cover border-4 border-white shadow-md mb-4 bg-coop-dark"/>
+          <div class="font-bold text-coop-dark text-base">${isEn ? m.name_en : m.name_np}</div>
+          <div class="text-xs font-bold text-gold-600 uppercase tracking-wide mt-1">${isEn ? m.role_en : m.role_np}</div>
+          ${m.phone ? `<div class="text-xs text-slate-500 mt-2">📞 ${m.phone}</div>` : ''}
+        </div>
+      `).join('') : `<p class="col-span-full text-center text-slate-500 text-sm">No board members added yet.</p>`;
+
+      renderSchemes();
+      renderGallery();
+      renderReports();
+
+      // Notices
+      document.getElementById('notices-grid').innerHTML = data.notices.length ? data.notices.map(n => `
+        <article class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm hover:shadow-md transition">
+          <span class="inline-block px-2.5 py-1 rounded-full bg-coop-soft text-coop-main text-[11px] font-semibold mb-3">📅 ${n.date}</span>
+          <h3 class="font-bold text-coop-dark text-base">${isEn ? n.title_en : n.title_np}</h3>
+          <p class="text-slate-600 text-sm mt-2 leading-relaxed">${isEn ? n.body_en : n.body_np}</p>
+        </article>
+      `).join('') : `<p class="text-slate-500 text-sm">No notices published yet.</p>`;
+
+      // Q&A
+      const answered = data.qa.filter(q => q.answered && q.reply);
+      document.getElementById('qa-public-list').innerHTML = answered.length ? answered.map(q => `
+        <div class="bg-slate-50 border border-slate-200 rounded-2xl p-5 space-y-3">
+          <div class="flex items-start justify-between gap-2">
+            <div><span class="text-xs font-bold text-coop-dark">${q.name}</span><span class="text-[11px] text-slate-400 ml-2">${q.date}</span></div>
+            <span class="px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 text-[10px] font-bold">Answered</span>
+          </div>
+          <p class="text-sm font-semibold text-slate-800">Q: ${q.question}</p>
+          <div class="bg-white border-l-4 border-coop-main p-3 rounded-r-xl text-sm text-slate-700">
+            <span class="font-bold text-coop-main text-xs block mb-0.5">Official Reply:</span>${q.reply}
+          </div>
+        </div>
+      `).join('') : `<div class="p-6 bg-slate-50 rounded-2xl text-sm text-slate-500 border border-dashed border-slate-300">No answered questions yet.</div>`;
+    }
+
+    function renderSchemes() {
+      const data = getData();
+      const isEn = currentLang === 'en';
+      const rows = data.schemes.filter(x => x.type === currentSchemeTab);
+      document.getElementById('schemes-tbody').innerHTML = rows.length ? rows.map(r => `
+        <tr class="hover:bg-slate-50">
+          <td class="p-4 font-semibold text-coop-dark">${isEn ? r.name_en : r.name_np}</td>
+          <td class="p-4"><span class="px-2.5 py-1 rounded-lg bg-coop-soft text-coop-main font-bold">${r.rate}</span></td>
+          <td class="p-4 text-slate-600">${isEn ? r.limit_en : r.limit_np}</td>
+          <td class="p-4 text-slate-600">${isEn ? r.dur_en : r.dur_np}</td>
+        </tr>
+      `).join('') : `<tr><td colspan="4" class="p-6 text-center text-slate-500">No schemes added yet.</td></tr>`;
+    }
+
+    function renderGallery() {
+      const data = getData();
+      const isEn = currentLang === 'en';
+      const filter = document.getElementById('gallery-filter').value;
+      const items = filter === 'all' ? data.gallery : data.gallery.filter(g => g.category === filter);
+      document.getElementById('gallery-grid').innerHTML = items.length ? items.map(g => `
+        <div onclick="openLightbox('${g.id}')" class="group cursor-pointer bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm hover:shadow-lg transition">
+          <div class="aspect-[4/3] overflow-hidden bg-slate-100">
+            <img src="${g.image}" alt="${isEn ? g.title_en : g.title_np}" class="w-full h-full object-cover group-hover:scale-105 transition duration-300"/>
+          </div>
+          <div class="p-4">
+            <div class="flex items-center justify-between gap-2 text-[11px] font-semibold text-coop-light mb-1">
+              <span class="px-2 py-0.5 rounded bg-coop-soft">${g.category}</span>
+              <span class="text-slate-400">📅 ${g.date}</span>
+            </div>
+            <h4 class="font-bold text-coop-dark text-sm sm:text-base">${isEn ? g.title_en : g.title_np}</h4>
+          </div>
+        </div>
+      `).join('') : `<p class="col-span-full text-center text-slate-500 text-sm py-8">No photos found in this category.</p>`;
+    }
+
+    function openLightbox(id) {
+      const g = getData().gallery.find(x => x.id === id);
+      if (!g) return;
+      document.getElementById('lightbox-img').src = g.image;
+      document.getElementById('lightbox-title').textContent = currentLang === 'en' ? g.title_en : g.title_np;
+      document.getElementById('lightbox-meta').textContent = `${g.category} • ${g.date}`;
+      document.getElementById('lightbox-modal').classList.remove('hidden');
+    }
+    function closeLightbox() { document.getElementById('lightbox-modal').classList.add('hidden'); }
+
+    function renderReports() {
+      const data = getData();
+      const isEn = currentLang === 'en';
+      document.getElementById('reports-tbody').innerHTML = data.reports.length ? data.reports.map(r => `
+        <tr class="hover:bg-slate-50">
+          <td class="p-4 font-semibold text-coop-dark">📄 ${isEn ? r.title_en : r.title_np}</td>
+          <td class="p-4 text-slate-600 font-medium">${r.fy}</td>
+          <td class="p-4"><span class="px-2.5 py-1 rounded-full bg-coop-soft text-coop-main text-xs font-semibold">${r.category}</span></td>
+          <td class="p-4 text-right">
+            ${r.url && r.url !== '#' ? `<a href="${r.url}" ${r.url.startsWith('data:') ? `download="${r.fileName || 'report.pdf'}"` : 'target="_blank" rel="noopener"'} class="inline-flex items-center gap-1 px-3.5 py-1.5 rounded-lg bg-coop-dark hover:bg-coop-main text-white text-xs font-semibold transition">⬇ Download / View</a>` : `<span class="text-xs text-slate-400">Link not added</span>`}
+          </td>
+        </tr>
+      `).join('') : `<tr><td colspan="4" class="p-6 text-center text-slate-500">No reports uploaded yet.</td></tr>`;
+    }
+
+    function calculateEMI() {
+      const P = parseFloat(document.getElementById('emi-amount').value) || 0;
+      const annualRate = parseFloat(document.getElementById('emi-rate').value) || 0;
+      let n = parseFloat(document.getElementById('emi-tenure').value) || 1;
+      if (document.getElementById('emi-unit').value === 'years') n *= 12;
+      const r = annualRate / 12 / 100;
+      const emi = r === 0 ? P / n : (P * r * Math.pow(1 + r, n)) / (Math.pow(1 + r, n) - 1);
+      const total = emi * n;
+      const fmt = v => 'NPR ' + Math.round(v).toLocaleString('en-US');
+      document.getElementById('emi-result-monthly').textContent = fmt(emi);
+      document.getElementById('emi-result-principal').textContent = fmt(P);
+      document.getElementById('emi-result-interest').textContent = fmt(total - P);
+      document.getElementById('emi-result-total').textContent = fmt(total);
+    }
+
+    function submitMemberQuestion(e) {
+      e.preventDefault();
+      const data = getData();
+      data.qa.unshift({
+        id: 'q' + Date.now(),
+        name: document.getElementById('qa-name').value.trim(),
+        phone: document.getElementById('qa-phone').value.trim() || 'N/A',
+        question: document.getElementById('qa-question').value.trim(),
+        reply: '',
+        date: new Date().toISOString().split('T')[0],
+        answered: false
+      });
+      saveData(data);
+      e.target.reset();
+      showToast(currentLang === 'en' ? 'Question submitted! Admin will reply soon.' : 'तपाईंको प्रश्न पठाइयो! छिट्टै उत्तर दिइनेछ।');
+    }
+
+    // ================= ADMIN LOGIC =================
+    function openAdminLogin() {
+      getAuth(); // Ensure default exists in localStorage
+      document.getElementById('login-user').value = '';
+      document.getElementById('login-pass').value = '';
+      document.getElementById('admin-login-modal').classList.remove('hidden');
+    }
+    function closeAdminLogin() { document.getElementById('admin-login-modal').classList.add('hidden'); }
+    function handleAdminLogin(e) {
+      e.preventDefault();
+      const auth = getAuth();
+      const u = document.getElementById('login-user').value.trim();
+      const p = document.getElementById('login-pass').value;
+      if (u === auth.username && p === auth.password) {
+        closeAdminLogin();
+        document.getElementById('admin-panel').classList.remove('hidden');
+        populateAdminPanel();
+        showToast('Signed in to Admin Panel.');
+      } else {
+        showToast('Invalid username or password.', 'error');
+      }
+    }
+    function closeAdminPanel() { document.getElementById('admin-panel').classList.add('hidden'); }
+
+    function switchAdminTab(tab) {
+      document.querySelectorAll('.admin-section').forEach(el => el.classList.add('hidden'));
+      document.querySelectorAll('.admin-tab').forEach(el => el.className = 'admin-tab px-3.5 py-2 rounded-lg text-slate-600 hover:bg-slate-100');
+      document.getElementById('asec-' + tab).classList.remove('hidden');
+      document.getElementById('atab-' + tab).className = 'admin-tab px-3.5 py-2 rounded-lg bg-coop-dark text-white';
+    }
+
+    function populateAdminPanel() {
+      const data = getData();
+      const s = data.settings;
+      const auth = getAuth();
+
+      document.getElementById('set-name-en').value = s.name_en;
+      document.getElementById('set-name-np').value = s.name_np;
+      document.getElementById('set-tag-en').value = s.tagline_en;
+      document.getElementById('set-tag-np').value = s.tagline_np;
+      document.getElementById('set-addr-en').value = s.address_en;
+      document.getElementById('set-addr-np').value = s.address_np;
+      document.getElementById('set-phone').value = s.phone;
+      document.getElementById('set-email').value = s.email;
+      document.getElementById('set-hours-en').value = s.hours_en;
+      document.getElementById('set-hours-np').value = s.hours_np;
+      document.getElementById('set-members').value = s.members;
+      document.getElementById('set-years').value = s.years;
+      document.getElementById('set-about-en').value = s.about_en;
+      document.getElementById('set-about-np').value = s.about_np;
+      document.getElementById('sec-user').value = auth.username;
+
+      // Board
+      document.getElementById('admin-board-list').innerHTML = data.board.map(b => `
+        <div class="bg-white p-3.5 rounded-xl border flex items-center justify-between gap-3">
+          <div class="flex items-center gap-3">
+            <img src="${b.photo || makeAvatar(b.name_en.charAt(0))}" class="w-12 h-12 rounded-full object-cover border"/>
+            <div>
+              <div class="font-bold text-coop-dark text-sm">${b.name_en}</div>
+              <div class="text-xs text-coop-light">${b.role_en} / ${b.role_np}</div>
+            </div>
+          </div>
+          <div class="flex gap-1.5">
+            <button onclick="editBoardMember('${b.id}')" class="px-2.5 py-1 rounded bg-slate-100 hover:bg-slate-200 text-xs font-semibold">Edit</button>
+            <button onclick="deleteBoardMember('${b.id}')" class="px-2.5 py-1 rounded bg-rose-50 text-rose-700 text-xs font-semibold">Delete</button>
+          </div>
+        </div>
+      `).join('');
+
+      // Gallery
+      document.getElementById('admin-gallery-list').innerHTML = data.gallery.map(g => `
+        <div class="bg-white rounded-xl border overflow-hidden">
+          <img src="${g.image}" class="w-full h-32 object-cover"/>
+          <div class="p-3 flex items-center justify-between gap-2">
+            <div class="truncate">
+              <div class="font-bold text-xs text-coop-dark truncate">${g.title_en}</div>
+              <div class="text-[11px] text-slate-400">${g.category} • ${g.date}</div>
+            </div>
+            <button onclick="deleteGalleryPhoto('${g.id}')" class="text-rose-600 text-xs font-semibold shrink-0">Delete</button>
+          </div>
+        </div>
+      `).join('');
+
+      // Reports
+      document.getElementById('admin-reports-list').innerHTML = data.reports.map(r => `
+        <div class="bg-white p-4 rounded-xl border flex items-center justify-between gap-3">
+          <div>
+            <div class="font-bold text-sm text-coop-dark">${r.title_en} (${r.fy})</div>
+            <div class="text-xs text-slate-500">${r.category}</div>
+          </div>
+          <button onclick="deleteReport('${r.id}')" class="px-3 py-1 rounded bg-rose-50 text-rose-700 text-xs font-semibold">Delete</button>
+        </div>
+      `).join('');
+
+      // Notices
+      document.getElementById('admin-notices-list').innerHTML = data.notices.map(n => `
+        <div class="bg-white p-4 rounded-xl border flex justify-between items-start gap-3">
+          <div><div class="text-xs text-slate-400">${n.date}</div><div class="font-bold text-coop-dark">${n.title_en}</div></div>
+          <button onclick="deleteNotice('${n.id}')" class="px-3 py-1 rounded bg-rose-50 text-rose-700 text-xs font-semibold">Delete</button>
+        </div>
+      `).join('');
+
+      // Schemes
+      document.getElementById('admin-schemes-list').innerHTML = data.schemes.map(sc => `
+        <div class="bg-white p-4 rounded-xl border flex justify-between items-center gap-3">
+          <div><span class="uppercase text-[10px] font-bold px-2 py-0.5 rounded bg-coop-soft text-coop-main">${sc.type}</span> <span class="font-bold text-sm ml-1">${sc.name_en} (${sc.rate})</span></div>
+          <button onclick="deleteScheme('${sc.id}')" class="px-3 py-1 rounded bg-rose-50 text-rose-700 text-xs font-semibold">Delete</button>
+        </div>
+      `).join('');
+
+      // Q&A
+      const pending = data.qa.filter(q => !q.answered).length;
+      const badge = document.getElementById('admin-unanswered-badge');
+      badge.textContent = pending;
+      badge.classList.toggle('hidden', pending === 0);
+
+      document.getElementById('admin-qa-list').innerHTML = data.qa.map(q => `
+        <div class="bg-white p-4 rounded-xl border space-y-2.5">
+          <div class="flex justify-between items-start">
+            <div class="text-xs"><strong>${q.name}</strong> • ${q.phone} • ${q.date}</div>
+            <button onclick="deleteQuestion('${q.id}')" class="text-xs text-rose-600 font-semibold">Delete</button>
+          </div>
+          <p class="text-sm font-medium bg-slate-50 p-2.5 rounded-lg">Q: ${q.question}</p>
+          <div class="flex gap-2">
+            <input id="reply-${q.id}" value="${(q.reply || '').replace(/"/g, '&quot;')}" placeholder="Write official reply..." class="flex-1 p-2 border rounded-lg text-sm"/>
+            <button onclick="saveReply('${q.id}')" class="px-4 py-2 rounded-lg bg-coop-main text-white text-xs font-semibold">Publish</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function saveGeneralSettings(e) {
+      e.preventDefault();
+      const data = getData();
+      data.settings = {
+        name_en: document.getElementById('set-name-en').value,
+        name_np: document.getElementById('set-name-np').value,
+        tagline_en: document.getElementById('set-tag-en').value,
+        tagline_np: document.getElementById('set-tag-np').value,
+        address_en: document.getElementById('set-addr-en').value,
+        address_np: document.getElementById('set-addr-np').value,
+        phone: document.getElementById('set-phone').value,
+        email: document.getElementById('set-email').value,
+        hours_en: document.getElementById('set-hours-en').value,
+        hours_np: document.getElementById('set-hours-np').value,
+        members: document.getElementById('set-members').value,
+        years: document.getElementById('set-years').value,
+        about_en: document.getElementById('set-about-en').value,
+        about_np: document.getElementById('set-about-np').value
+      };
+      saveData(data);
+      showToast('General settings saved!');
+    }
+
+    async function saveBoardMember(e) {
+      e.preventDefault();
+      const data = getData();
+      const editId = document.getElementById('b-edit-id').value;
+      const fileInput = document.getElementById('b-photo-file');
+      let photo = document.getElementById('b-photo-url').value.trim();
+
+      if (fileInput.files && fileInput.files[0]) {
+        photo = await compressImageFile(fileInput.files[0], 400, 0.75);
+      }
+
+      const memberObj = {
+        id: editId || ('b' + Date.now()),
+        name_en: document.getElementById('b-name-en').value.trim(),
+        name_np: document.getElementById('b-name-np').value.trim(),
+        role_en: document.getElementById('b-role-en').value.trim(),
+        role_np: document.getElementById('b-role-np').value.trim(),
+        phone: document.getElementById('b-phone').value.trim(),
+        photo: photo || (editId ? (data.board.find(x => x.id === editId)?.photo || '') : makeAvatar(document.getElementById('b-name-en').value.trim().charAt(0)))
+      };
+
+      if (editId) {
+        const idx = data.board.findIndex(x => x.id === editId);
+        if (idx > -1) data.board[idx] = memberObj;
+      } else {
+        data.board.push(memberObj);
+      }
+      saveData(data);
+      resetBoardForm();
+      populateAdminPanel();
+      showToast('Board member saved!');
+    }
+    function editBoardMember(id) {
+      const m = getData().board.find(x => x.id === id);
+      if (!m) return;
+      document.getElementById('b-edit-id').value = m.id;
+      document.getElementById('b-name-en').value = m.name_en;
+      document.getElementById('b-name-np').value = m.name_np;
+      document.getElementById('b-role-en').value = m.role_en;
+      document.getElementById('b-role-np').value = m.role_np;
+      document.getElementById('b-phone').value = m.phone || '';
+      document.getElementById('b-photo-url').value = m.photo && m.photo.startsWith('http') ? m.photo : '';
+    }
+    function resetBoardForm() {
+      document.getElementById('b-edit-id').value = '';
+      document.getElementById('b-name-en').value = '';
+      document.getElementById('b-name-np').value = '';
+      document.getElementById('b-role-en').value = '';
+      document.getElementById('b-role-np').value = '';
+      document.getElementById('b-phone').value = '';
+      document.getElementById('b-photo-url').value = '';
+      document.getElementById('b-photo-file').value = '';
+    }
+    function deleteBoardMember(id) {
+      const data = getData();
+      data.board = data.board.filter(x => x.id !== id);
+      saveData(data);
+      populateAdminPanel();
+    }
+
+    async function addGalleryPhoto(e) {
+      e.preventDefault();
+      const fileInput = document.getElementById('g-file');
+      let imgUrl = document.getElementById('g-url').value.trim();
+      if (fileInput.files && fileInput.files[0]) {
+        imgUrl = await compressImageFile(fileInput.files[0], 600, 0.7);
+      }
+      if (!imgUrl) return showToast('Please upload a photo or paste an image URL.', 'error');
+      const data = getData();
+      data.gallery.unshift({
+        id: 'g' + Date.now(),
+        title_en: document.getElementById('g-title-en').value.trim(),
+        title_np: document.getElementById('g-title-np').value.trim(),
+        category: document.getElementById('g-cat').value,
+        date: document.getElementById('g-date').value,
+        image: imgUrl
+      });
+      saveData(data);
+      e.target.reset();
+      populateAdminPanel();
+      showToast('Photo added to gallery!');
+    }
+    function deleteGalleryPhoto(id) {
+      const data = getData();
+      data.gallery = data.gallery.filter(x => x.id !== id);
+      saveData(data);
+      populateAdminPanel();
+    }
+
+    async function addReport(e) {
+      e.preventDefault();
+      const fileInput = document.getElementById('r-file');
+      let url = document.getElementById('r-url').value.trim();
+      let fileName = '';
+      if (fileInput.files && fileInput.files[0]) {
+        const file = fileInput.files[0];
+        if (file.size > 1.8 * 1024 * 1024) {
+          showToast('File too large (>1.8MB). Use a Google Drive/PDF link instead.', 'error');
+          return;
+        }
+        url = await readFileAsDataURL(file);
+        fileName = file.name;
+      }
+      if (!url) return showToast('Please provide a link or upload a file.', 'error');
+      const data = getData();
+      data.reports.unshift({
+        id: 'r' + Date.now(),
+        title_en: document.getElementById('r-title-en').value.trim(),
+        title_np: document.getElementById('r-title-np').value.trim(),
+        fy: document.getElementById('r-fy').value.trim(),
+        category: document.getElementById('r-cat').value,
+        url,
+        fileName
+      });
+      saveData(data);
+      e.target.reset();
+      populateAdminPanel();
+      showToast('Report published!');
+    }
+    function deleteReport(id) {
+      const data = getData();
+      data.reports = data.reports.filter(x => x.id !== id);
+      saveData(data);
+      populateAdminPanel();
+    }
+
+    function addNotice(e) {
+      e.preventDefault();
+      const data = getData();
+      data.notices.unshift({
+        id: 'n' + Date.now(),
+        title_en: document.getElementById('n-title-en').value,
+        title_np: document.getElementById('n-title-np').value,
+        date: document.getElementById('n-date').value,
+        body_en: document.getElementById('n-body-en').value,
+        body_np: document.getElementById('n-body-np').value
+      });
+      saveData(data); e.target.reset(); populateAdminPanel(); showToast('Notice published!');
+    }
+    function deleteNotice(id) { const d = getData(); d.notices = d.notices.filter(x => x.id !== id); saveData(d); populateAdminPanel(); }
+
+    function addScheme(e) {
+      e.preventDefault();
+      const data = getData();
+      data.schemes.push({
+        id: 's' + Date.now(), type: document.getElementById('s-type').value,
+        name_en: document.getElementById('s-name-en').value, name_np: document.getElementById('s-name-np').value,
+        rate: document.getElementById('s-rate').value, limit_en: document.getElementById('s-limit-en').value,
+        limit_np: document.getElementById('s-limit-np').value, dur_en: document.getElementById('s-dur-en').value,
+        dur_np: document.getElementById('s-dur-np').value
+      });
+      saveData(data); e.target.reset(); populateAdminPanel(); showToast('Scheme added!');
+    }
+    function deleteScheme(id) { const d = getData(); d.schemes = d.schemes.filter(x => x.id !== id); saveData(d); populateAdminPanel(); }
+
+    function saveReply(id) {
+      const data = getData();
+      const q = data.qa.find(x => x.id === id);
+      const reply = document.getElementById('reply-' + id).value.trim();
+      if (!reply) return showToast('Type a reply first.', 'error');
+      q.reply = reply; q.answered = true;
+      saveData(data); populateAdminPanel(); showToast('Reply published!');
+    }
+    function deleteQuestion(id) { const d = getData(); d.qa = d.qa.filter(x => x.id !== id); saveData(d); populateAdminPanel(); }
+
+    function updateAdminCredentials(e) {
+      e.preventDefault();
+      const auth = getAuth();
+      const curr = document.getElementById('sec-current').value;
+      const newUser = document.getElementById('sec-user').value.trim();
+      const newPass = document.getElementById('sec-new').value;
+      const confirmPass = document.getElementById('sec-confirm').value;
+
+      if (curr !== auth.password) return showToast('Current password is incorrect.', 'error');
+      if (newPass !== confirmPass) return showToast('New passwords do not match.', 'error');
+
+      localStorage.setItem(AUTH_KEY, JSON.stringify({ username: newUser, password: newPass }));
+      e.target.reset();
+      document.getElementById('sec-user').value = newUser;
+      showToast('Admin username & password updated successfully!');
+    }
+
+    function exportData() {
+      const blob = new Blob([JSON.stringify(getData(), null, 2)], { type: 'application/json' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'sahakari-full-backup.json';
+      a.click();
+      showToast('Backup exported!');
+    }
+    function importData(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = ev => {
+        try {
+          saveData(JSON.parse(ev.target.result));
+          populateAdminPanel();
+          showToast('Backup restored!');
+        } catch {
+          showToast('Invalid JSON file.', 'error');
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    document.getElementById('current-year').textContent = new Date().getFullYear();
+    renderSite();
+    calculateEMI();
+  </script>
+</body>
+</html>
